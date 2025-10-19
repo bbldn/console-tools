@@ -1,0 +1,17 @@
+#!/usr/bin/env php
+<?php
+
+$content = rtrim(stream_get_contents(STDIN));
+
+$words = explode('_', $content);
+
+$result = [];
+foreach ($words as $index => $word) {
+	if ($index > 0) {
+		$result[] = ucfirst($word);
+	} else {
+		$result[] = $word;
+	}
+}
+
+echo implode($result);

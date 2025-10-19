@@ -1,0 +1,23 @@
+#!/usr/bin/env php
+<?php
+
+$content = rtrim(stream_get_contents(STDIN));
+
+$words = preg_split('/(?=[A-Z])/', $content);
+if ($words === false) {
+	echo $content;
+	die();
+}
+
+$result = [];
+foreach ($words as $index => $word) {
+	if (mb_strlen($word) > 0) {
+		if ($index > 0) {
+			$result[] = lcfirst($word);
+		} else {
+			$result[] = $word;
+		}
+	}
+}
+
+echo implode('_', $result);

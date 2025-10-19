@@ -1,0 +1,29 @@
+#!/usr/bin/env php
+<?php
+
+$content = rtrim(stream_get_contents(STDIN));
+
+$lineList = explode(PHP_EOL, $content);
+if (0 === count($lineList)) {
+	echo PHP_EOL;
+	die();
+}
+
+usort($lineList, function(string $a, string $b): int {
+	if ($a === $b) {
+		return 0;
+	}
+	
+	$lenA = mb_strlen($a);
+	$lenB = mb_strlen($b);
+	
+	if ($lenA === $lenB) {
+		return strcmp($a, $b);
+	}
+	
+	return ($lenA < $lenB) ? -1 : 1;
+});
+
+foreach ($lineList as $line) {
+	echo $line . PHP_EOL;
+}
